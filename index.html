@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Account & Deadline Tracker — Mathew Gregerson Law</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .stat-value.danger { color: var(--danger); }
+    .stat-value.warning { color: var(--warning); }
+    .stat-value.success { color: var(--success); }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    form.grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .field input, .field select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.28);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-success:hover {
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-warning {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-shutdown {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .badge-completed {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .countdown {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Client Account &amp; Deadline Tracker</h1>
+        <p>Mathew Gregerson Law — Monitors client cash prizes, outstanding fees, required actions, and automatic account shutdown deadlines.</p>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-secondary" id="resetDefaultBtn">Restore Default Record</button>
+        <button type="button" class="btn-secondary" id="exportBtn">Export JSON</button>
+        <button type="button" class="btn-secondary" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Clients</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active / Pending</div>
+        <div class="stat-value warning" id="statPending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Account Shut Down</div>
+        <div class="stat-value danger" id="statShutdown">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Cash Prize</div>
+        <div class="stat-value success" id="statCash">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Outstanding Fees</div>
+        <div class="stat-value warning" id="statFees">$0.00</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Add New Client Record</h2>
+      <form class="grid-form" id="clientForm">
+        <div class="field">
+          <label for="clientName">Client Name *</label>
+          <input type="text" id="clientName" placeholder="e.g., ROBERT BLIVEN" required />
+        </div>
+        <div class="field">
+          <label for="clientAddress">Client Address *</label>
+          <input type="text" id="clientAddress" placeholder="e.g., 610 N LAKE ST" required />
+        </div>
+        <div class="field">
+          <label for="cashPrize">Cash Prize ($) *</label>
+          <input type="number" id="cashPrize" step="0.01" min="0" placeholder="e.g., 110000.00" required />
+        </div>
+        <div class="field">
+          <label for="rewardItem">Prize Package / Vehicle</label>
+          <input type="text" id="rewardItem" placeholder="e.g., $110,000.00 / FORD TRUCK" />
+        </div>
+        <div class="field">
+          <label for="outstandingFee">Outstanding Fee ($) *</label>
+          <input type="number" id="outstandingFee" step="0.01" min="0" value="250.00" placeholder="e.g., 250.00" required />
+        </div>
+        <div class="field">
+          <label for="deadline">Shutdown Deadline *</label>
+          <input type="datetime-local" id="deadline" required />
+        </div>
+        <div class="field">
+          <label for="requirement">Required Action / Note *</label>
+          <input type="text" id="requirement" placeholder="e.g., Clear owed debt ASAP" required />
+        </div>
+        <div class="field">
+          <button type="submit" class="btn-primary">Add Client</button>
+        </div>
+      </form>
+      <p class="note">Accounts automatically switch to <strong>ACCOUNT SHUT DOWN</strong> once the deadline expires unless marked as Paid / Completed.</p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Tracked Client Accounts</h2>
+        <div class="toolbar-actions">
+          <input type="text" id="searchInput" placeholder="Search by name, address, or prize..." />
+          <select id="statusFilter" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:8px;">
+            <option value="all">All Statuses</option>
+            <option value="pending">Active / Pending</option>
+            <option value="shutdown">Shut Down (Overdue)</option>
+            <option value="completed">Completed / Paid</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Client Name</th>
+              <th>Address</th>
+              <th>Cash Prize / Reward</th>
+              <th>Outstanding Fee</th>
+              <th>Shutdown Deadline</th>
+              <th>Time Remaining</th>
+              <th>Account Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="clientTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "client_deadline_tracker_v3";
+
+    const DEFAULT_CLIENTS = [
+      {
+        id: "robert-bliven-001",
+        name: "ROBERT BLIVEN",
+        address: "610 N LAKE ST",
+        cashPrize: 110000.00,
+        rewardItem: "$110,000.00 / FORD TRUCK",
+        outstandingFee: 250.00,
+        deadline: "2026-11-30T23:59",
+        requirement: "Clear owed debt — must be paid as soon as possible (account shut down if not completed)",
+        completed: false
+      }
+    ];
+
+    let clients = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!Array.isArray(clients) || clients.length === 0) {
+      clients = JSON.parse(JSON.stringify(DEFAULT_CLIENTS));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+    }
+
+    const clientForm = document.getElementById("clientForm");
+    const tableBody = document.getElementById("clientTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+
+    function saveClients() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+    }
+
+    function formatCurrency(amount) {
+      const num = parseFloat(amount) || 0;
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(num);
+    }
+
+    function formatDate(isoString) {
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return isoString;
+      return d.toLocaleString([], {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getStatusInfo(client) {
+      if (client.completed) {
+        return {
+          code: "completed",
+          label: "COMPLETED / PAID",
+          badgeClass: "badge-completed",
+          remaining: "Requirement met"
+        };
+      }
+
+      const now = Date.now();
+      const target = new Date(client.deadline).getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        return {
+          code: "shutdown",
+          label: "ACCOUNT SHUT DOWN",
+          badgeClass: "badge-shutdown",
+          remaining: "Deadline expired"
+        };
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const parts = [];
+      if (days > 0) parts.push(`${days}d`);
+      parts.push(`${String(hours).padStart(2, "0")}h`);
+      parts.push(`${String(mins).padStart(2, "0")}m`);
+      parts.push(`${String(secs).padStart(2, "0")}s`);
+
+      const isUrgent = diff < 48 * 60 * 60 * 1000;
+
+      return {
+        code: "pending",
+        label: isUrgent ? "URGENT — PAY ASAP" : "ACTIVE — PENDING",
+        badgeClass: isUrgent ? "badge-warning" : "badge-active",
+        remaining: parts.join(" ")
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateStats() {
+      let pending = 0;
+      let shutdown = 0;
+      let totalCash = 0;
+      let totalFees = 0;
+
+      clients.forEach(c => {
+        totalCash += parseFloat(c.cashPrize) || 0;
+        if (!c.completed) {
+          totalFees += parseFloat(c.outstandingFee) || 0;
+        }
+        const st = getStatusInfo(c);
+        if (st.code === "shutdown") shutdown++;
+        else if (st.code === "pending") pending++;
+      });
+
+      document.getElementById("statTotal").textContent = clients.length;
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statShutdown").textContent = shutdown;
+      document.getElementById("statCash").textContent = formatCurrency(totalCash);
+      document.getElementById("statFees").textContent = formatCurrency(totalFees);
+    }
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filter = statusFilter.value;
+
+      const filtered = clients.filter(client => {
+        const st = getStatusInfo(client);
+        const matchesQuery =
+          client.name.toLowerCase().includes(query) ||
+          client.address.toLowerCase().includes(query) ||
+          (client.rewardItem || "").toLowerCase().includes(query) ||
+          (client.requirement || "").toLowerCase().includes(query);
+        const matchesFilter = filter === "all" || st.code === filter;
+        return matchesQuery && matchesFilter;
+      });
+
+      updateStats();
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="empty-state">
+              No client records match your current filter. Add a client above or click "Restore Default Record".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = filtered
+        .map(client => {
+          const st = getStatusInfo(client);
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(client.name)}</strong>
+                ${client.requirement ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">${escapeHtml(client.requirement)}</div>` : ""}
+              </td>
+              <td>${escapeHtml(client.address)}</td>
+              <td>
+                <strong>${formatCurrency(client.cashPrize)}</strong>
+                ${client.rewardItem ? `<div style="font-size:0.78rem;color:var(--success);margin-top:3px;">${escapeHtml(client.rewardItem)}</div>` : ""}
+              </td>
+              <td><strong style="color:var(--warning);">${formatCurrency(client.outstandingFee)}</strong></td>
+              <td>${formatDate(client.deadline)}</td>
+              <td class="countdown">${st.remaining}</td>
+              <td><span class="badge ${st.badgeClass}">${st.label}</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn-success" onclick="toggleComplete('${client.id}')">
+                    ${client.completed ? "Reopen" : "Mark Paid"}
+                  </button>
+                  <button type="button" class="btn-danger" onclick="deleteClient('${client.id}')">
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    window.toggleComplete = function(id) {
+      clients = clients.map(c =>
+        c.id === id ? { ...c, completed: !c.completed } : c
+      );
+      saveClients();
+      renderTable();
+    };
+
+    window.deleteClient = function(id) {
+      clients = clients.filter(c => c.id !== id);
+      saveClients();
+      renderTable();
+    };
+
+    clientForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const cashVal = parseFloat(document.getElementById("cashPrize").value) || 0;
+      const rewardText = document.getElementById("rewardItem").value.trim();
+      const newClient = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: document.getElementById("clientName").value.trim(),
+        address: document.getElementById("clientAddress").value.trim(),
+        cashPrize: cashVal,
+        rewardItem: rewardText || formatCurrency(cashVal),
+        outstandingFee: parseFloat(document.getElementById("outstandingFee").value) || 0,
+        deadline: document.getElementById("deadline").value,
+        requirement: document.getElementById("requirement").value.trim(),
+        completed: false
+      };
+      clients.unshift(newClient);
+      saveClients();
+      clientForm.reset();
+      document.getElementById("outstandingFee").value = "250.00";
+      renderTable();
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    statusFilter.addEventListener("change", renderTable);
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      clients = JSON.parse(JSON.stringify(DEFAULT_CLIENTS));
+      saveClients();
+      renderTable();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(clients, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "client-deadline-records.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (Array.isArray(imported)) {
+            clients = imported;
+            saveClients();
+            renderTable();
+          }
+        } catch (err) {
+          alert("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    renderTable();
+    setInterval(renderTable, 1000);
+  </script>
+</body>
+</html>
