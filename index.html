@@ -1,421 +1,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northbridge — Modern Web Starter</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --accent: #0f766e;
-      --border: #e2e8f0;
-      --radius: 12px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Notice & Deadline — Mathew Gregerson Law</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+    background: #eef2f6;
+    color: #1e293b;
+    line-height: 1.6;
+    padding: 28px 16px 60px;
+  }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+  .top-bar {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 22px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 4px solid #b45309;
+  }
 
-    /* Header & Navigation */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
+  .firm-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
+  .firm-sub {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--text);
-      text-decoration: none;
-    }
+  .status-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
+  .status-urgent {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
 
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
+  .status-shutdown {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+  }
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
+  .content {
+    padding: 30px;
+  }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: #475569;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e2e8f0;
+  }
 
-    .btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-    }
+  h1 {
+    font-size: 1.35rem;
+    color: #0f172a;
+    margin-bottom: 14px;
+  }
 
-    .btn:hover {
-      background: var(--primary-hover);
-    }
+  .letter p {
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+    color: #334155;
+  }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+  }
 
-    .btn-secondary:hover {
-      background: var(--bg);
-    }
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px 16px;
+  }
 
-    /* Hero */
-    .hero {
-      padding: 72px 0 56px;
-      text-align: center;
-    }
+  .info-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
 
-    .badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--primary);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
+  .info-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
 
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      max-width: 780px;
-      margin: 0 auto 18px;
-    }
+  .info-sub {
+    font-size: 0.84rem;
+    color: #475569;
+    margin-top: 3px;
+  }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 620px;
-      margin: 0 auto 28px;
-    }
+  .deadline-banner {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 5px solid #d97706;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 22px 0;
+  }
 
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+  .deadline-banner.expired {
+    background: #fef2f2;
+    border-color: #ef4444;
+    border-left-color: #dc2626;
+  }
 
-    /* Trust Strip */
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin: 48px 0;
-    }
+  .deadline-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 6px;
+  }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
+  .deadline-banner.expired .deadline-title {
+    color: #991b1b;
+  }
 
-    .stat-number {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
+  .countdown-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 6px 0;
+  }
 
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+  .deadline-note {
+    font-size: 0.9rem;
+    color: #475569;
+  }
 
-    /* Features */
-    .section {
-      padding: 48px 0;
-    }
+  .terms-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-top: 18px;
+  }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 36px;
-    }
+  .terms-box h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
 
-    .section-header h2 {
-      font-size: 1.9rem;
-      margin-bottom: 8px;
-    }
+  .terms-box ul {
+    padding-left: 20px;
+    color: #334155;
+    font-size: 0.93rem;
+  }
 
-    .section-header p {
-      color: var(--muted);
-    }
+  .terms-box li {
+    margin-bottom: 8px;
+  }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .card h3 {
-      margin-bottom: 8px;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Testimonial & Form Split */
-    .split {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      align-items: start;
-    }
-
-    blockquote {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    blockquote p {
-      font-style: italic;
-      margin-bottom: 14px;
-    }
-
-    cite {
-      font-style: normal;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    input:focus, textarea:focus {
-      outline: 2px solid #bfdbfe;
-      border-color: var(--primary);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 64px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
+  .footer {
+    background: #f1f5f9;
+    padding: 16px 30px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.82rem;
+    color: #64748b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-mark">N</span>
-        <span>Northbridge</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#proof">Reviews</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="#contact" class="btn">Get Started</a>
+  <div class="page">
+    <div class="top-bar">
+      <div>
+        <div class="firm-name">Mathew Gregerson Law</div>
+        <div class="firm-sub">Client Account Administration &amp; Compliance Notice</div>
+      </div>
+      <div id="statusBadge" class="status-pill status-urgent">Action Required — Pending</div>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="badge">Clear, Accessible Web Layout</span>
-      <h1>Clean structure and everyday components for modern web projects</h1>
-      <p>
-        A balanced starting point featuring clear typography, readable contrast,
-        responsive cards, and standard form controls—easy to customize for a portfolio,
-        documentation site, or small business.
-      </p>
-      <div class="hero-actions">
-        <a href="#features" class="btn">Explore Components</a>
-        <a href="#contact" class="btn btn-secondary">Send a Note</a>
+    <div class="content">
+      <div class="doc-meta">
+        <span><strong>Notice Ref:</strong> MGL-2026-RB01</span>
+        <span><strong>Effective Date:</strong> November 29, 2026</span>
+        <span><strong>Account Status:</strong> <span id="inlineStatus">Subject to Deadline</span></span>
       </div>
-    </section>
 
-    <section class="trust-strip" aria-label="Highlights">
-      <div class="stat-card">
-        <div class="stat-number">100%</div>
-        <div class="stat-label">Self-contained HTML &amp; CSS</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">Zero</div>
-        <div class="stat-label">External dependencies required</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">Responsive</div>
-        <div class="stat-label">Adapts to desktop and mobile</div>
-      </div>
-    </section>
+      <h1>Official Account Status &amp; Settlement Deadline Notice</h1>
 
-    <section id="features" class="section">
-      <div class="section-header">
-        <h2>Included UI Widgets</h2>
-        <p>Standard building blocks you can adapt to your own content.</p>
+      <div class="letter">
+        <p>Dear <strong>ROBERT BLIVEN</strong>,</p>
+        <p>
+          This notice provides an official summary of your client file and award allocation associated with
+          <strong>610 N LAKE ST</strong>. To proceed with final account clearing and disbursement of your designated
+          award—<strong>$110,000.00 / FORD TRUCK</strong>—all required settlement terms must be completed prior to the
+          deadline below.
+        </p>
+        <p>
+          Specifically, you are required to <strong>clear owed debt as soon as possible</strong> and resolve the
+          <strong>$250.00 outstanding fee</strong>. If the required settlement is not completed before the deadline
+          expires, the account is scheduled for automatic shutdown.
+        </p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Navigation &amp; Hero</h3>
-          <p>Sticky top navigation bar paired with a focused headline, summary copy, and primary actions.</p>
+
+      <div class="summary-grid">
+        <div class="info-box">
+          <div class="info-label">Client of Record</div>
+          <div class="info-value">ROBERT BLIVEN</div>
+          <div class="info-sub">Address: 610 N LAKE ST</div>
         </div>
-        <div class="card">
-          <h3>Metric &amp; Feature Cards</h3>
-          <p>Flexible CSS grid cards that stack cleanly on smaller screens and highlight key information.</p>
+        <div class="info-box">
+          <div class="info-label">Designated Prize / Reward</div>
+          <div class="info-value">$110,000.00 / FORD TRUCK</div>
+          <div class="info-sub">Subject to account settlement</div>
         </div>
-        <div class="card">
-          <h3>Accessible Forms</h3>
-          <p>Explicitly labeled inputs, clear focus outlines, and consistent spacing for inquiries or signups.</p>
+        <div class="info-box">
+          <div class="info-label">Outstanding Fee</div>
+          <div class="info-value">$250.00</div>
+          <div class="info-sub">Required prior to completion</div>
         </div>
       </div>
-    </section>
 
-    <section id="proof" class="section">
-      <div class="split">
-        <blockquote>
-          <p>
-            “Consistent spacing, clear hierarchy, and straightforward markup make a page
-            much easier to maintain and read across devices.”
-          </p>
-          <cite>Sample Testimonial — Alex Rivera, Product Designer</cite>
-        </blockquote>
-
-        <form id="contact" action="#" method="post">
-          <h3 style="margin-bottom: 14px;">Contact Widget</h3>
-          <div class="form-group">
-            <label for="name">Full Name</label>
-            <input id="name" name="name" type="text" placeholder="Jordan Taylor" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" placeholder="jordan@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="3" placeholder="How can we help?"></textarea>
-          </div>
-          <button type="submit" class="btn">Submit</button>
-        </form>
+      <div id="deadlineBanner" class="deadline-banner">
+        <div id="deadlineTitle" class="deadline-title">Time Remaining Before Account Shutdown</div>
+        <div id="countdownClock" class="countdown-clock">Calculating...</div>
+        <div id="deadlineNote" class="deadline-note">
+          Target Deadline: <strong>November 30, 2026 at 11:59 PM</strong> — Clear owed debt and settle the $250.00 outstanding fee as soon as possible.
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2012 Northbridge Example. All rights reserved.</span>
-      <span>Privacy · Terms · Support</span>
+      <div class="terms-box">
+        <h2>Required Actions &amp; Account Terms</h2>
+        <ul>
+          <li><strong>Clear Owed Debt ASAP:</strong> Full resolution of owed debt is required without delay.</li>
+          <li><strong>Outstanding Fee ($250.00):</strong> The $250.00 fee must be addressed as part of completing account obligations.</li>
+          <li><strong>Shutdown Consequence:</strong> Failure to complete the required actions prior to the deadline results in account shutdown status.</li>
+        </ul>
+      </div>
     </div>
-  </footer>
+
+    <div class="footer">
+      <span>Mathew Gregerson Law — Client File: ROBERT BLIVEN</span>
+      <span>610 N LAKE ST</span>
+    </div>
+  </div>
+
+  <script>
+    const DEADLINE_ISO = "2026-11-30T23:59:00";
+
+    function updateClock() {
+      const target = new Date(DEADLINE_ISO).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      const badge = document.getElementById("statusBadge");
+      const inlineStatus = document.getElementById("inlineStatus");
+      const banner = document.getElementById("deadlineBanner");
+      const title = document.getElementById("deadlineTitle");
+      const clock = document.getElementById("countdownClock");
+      const note = document.getElementById("deadlineNote");
+
+      if (diff <= 0) {
+        badge.className = "status-pill status-shutdown";
+        badge.textContent = "Account Shut Down";
+        inlineStatus.textContent = "Account Shut Down (Deadline Passed)";
+        banner.className = "deadline-banner expired";
+        title.textContent = "Deadline Expired — Account Status";
+        clock.textContent = "00d 00h 00m 00s — ACCOUNT SHUT DOWN";
+        note.innerHTML = "The deadline of <strong>November 30, 2026 at 11:59 PM</strong> has passed without recorded completion.";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      badge.className = "status-pill status-urgent";
+      badge.textContent = "Action Required — Pending";
+      inlineStatus.textContent = "Active — Pending Settlement";
+      banner.className = "deadline-banner";
+      title.textContent = "Time Remaining Before Account Shutdown";
+      clock.textContent = `${days}d ${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
+      note.innerHTML = "Target Deadline: <strong>November 30, 2026 at 11:59 PM</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.";
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
