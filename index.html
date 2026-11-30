@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account Notice & Deadline — Federal Government Grant</title>
+<title>Account Notice & Deadline — FEDERAL GOVERNMENT GRANT</title>
 <style>
   * {
     box-sizing: border-box;
@@ -13,27 +13,19 @@
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
-    background-color: #0f172a;
-    background-image:
-      linear-gradient(rgba(15, 23, 42, 0.84), rgba(15, 23, 42, 0.88)),
-      url("seal-background.jpg");
-    background-size: cover, contain;
-    background-position: center, center;
-    background-repeat: no-repeat, no-repeat;
-    background-attachment: fixed, fixed;
+    background: #eef2f6;
     color: #1e293b;
     line-height: 1.6;
     padding: 28px 16px 60px;
-    min-height: 100vh;
   }
 
   .page {
     max-width: 780px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.96);
+    background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     overflow: hidden;
   }
 
@@ -230,7 +222,7 @@
   <div class="page">
     <div class="top-bar">
       <div>
-        <div class="firm-name">Federal Government Grant</div>
+        <div class="firm-name">FEDERAL GOVERNMENT GRANT</div>
         <div class="firm-sub">Account Administration &amp; Compliance Notice</div>
       </div>
       <div id="statusBadge" class="status-pill status-urgent">Action Required — Pending</div>
@@ -282,7 +274,7 @@
         <div id="deadlineTitle" class="deadline-title">Time Remaining Before Account Shutdown</div>
         <div id="countdownClock" class="countdown-clock">Calculating...</div>
         <div id="deadlineNote" class="deadline-note">
-          Target Deadline: <strong>November 30, 2026 at 11:59 PM</strong> — Clear owed debt and settle the $250.00 outstanding fee as soon as possible.
+          Target Deadline: <strong>Calculating...</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.
         </div>
       </div>
 
@@ -297,19 +289,25 @@
     </div>
 
     <div class="footer">
-      <span>Federal Government Grant — File: ROBERT BLIVEN</span>
+      <span>FEDERAL GOVERNMENT GRANT — File: ROBERT BLIVEN</span>
       <span>610 N LAKE ST</span>
     </div>
   </div>
 
   <script>
-    const DEADLINE_ISO = "2026-11-30T23:59:00";
+    const COUNTDOWN_HOURS = 52;
+    const TARGET_TIMESTAMP = Date.now() + COUNTDOWN_HOURS * 60 * 60 * 1000;
+
+    const formattedTarget = new Date(TARGET_TIMESTAMP).toLocaleString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
 
     function updateClock() {
-      const TARGET_TIMESTAMP = Date.now() + 52 * 60 * 60 * 1000;
-
-      const now = Date.now();
-      const diff = target - now;
+      const diff = TARGET_TIMESTAMP - Date.now();
 
       const badge = document.getElementById("statusBadge");
       const inlineStatus = document.getElementById("inlineStatus");
@@ -324,8 +322,8 @@
         inlineStatus.textContent = "Account Shut Down (Deadline Passed)";
         banner.className = "deadline-banner expired";
         title.textContent = "Deadline Expired — Account Status";
-        clock.textContent = "02d 00h 00m 00s — ACCOUNT SHUT DOWN";
-        note.innerHTML = "The deadline of <strong>November 30, 2026 at 11:59 PM</strong> has passed without recorded completion.";
+        clock.textContent = "00d 00h 00m 00s — ACCOUNT SHUT DOWN";
+        note.innerHTML = `The deadline of <strong>${formattedTarget}</strong> has passed without recorded completion.`;
         return;
       }
 
@@ -340,7 +338,7 @@
       banner.className = "deadline-banner";
       title.textContent = "Time Remaining Before Account Shutdown";
       clock.textContent = `${days}d ${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
-      note.innerHTML = "Target Deadline: <strong>November 30, 2026 at 11:59 PM</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.";
+      note.innerHTML = `Target Deadline: <strong>${formattedTarget}</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.`;
     }
 
     updateClock();
