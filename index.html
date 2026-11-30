@@ -282,7 +282,7 @@
         <div id="deadlineTitle" class="deadline-title">Time Remaining Before Account Shutdown</div>
         <div id="countdownClock" class="countdown-clock">Calculating...</div>
         <div id="deadlineNote" class="deadline-note">
-          Target Deadline: <strong>November 30, 2026 at 11:59 PM</strong> — Clear owed debt and settle the $250.00 outstanding fee as soon as possible.
+          Target Deadline: <strong id="formattedDeadline">Calculating...</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.
         </div>
       </div>
 
@@ -303,12 +303,19 @@
   </div>
 
   <script>
-    const DEADLINE_ISO = "2026-11-30T23:59:00";
+    const COUNTDOWN_HOURS = 48;
+    const TARGET_TIMESTAMP = Date.now() + COUNTDOWN_HOURS * 60 * 60 * 1000;
+
+    const formattedTarget = new Date(TARGET_TIMESTAMP).toLocaleString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
 
     function updateClock() {
-      const target = new Date(DEADLINE_ISO).getTime();
-      const now = Date.now();
-      const diff = target - now;
+      const diff = TARGET_TIMESTAMP - Date.now();
 
       const badge = document.getElementById("statusBadge");
       const inlineStatus = document.getElementById("inlineStatus");
@@ -324,7 +331,7 @@
         banner.className = "deadline-banner expired";
         title.textContent = "Deadline Expired — Account Status";
         clock.textContent = "00d 00h 00m 00s — ACCOUNT SHUT DOWN";
-        note.innerHTML = "The deadline of <strong>November 30, 2026 at 11:59 PM</strong> has passed without recorded completion.";
+        note.innerHTML = `The deadline of <strong>${formattedTarget}</strong> has passed without recorded completion.`;
         return;
       }
 
@@ -339,7 +346,7 @@
       banner.className = "deadline-banner";
       title.textContent = "Time Remaining Before Account Shutdown";
       clock.textContent = `${days}d ${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
-      note.innerHTML = "Target Deadline: <strong>November 30, 2026 at 11:59 PM</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.";
+      note.innerHTML = `Target Deadline: <strong>${formattedTarget}</strong> — Clear owed debt and settle the <strong>$250.00</strong> outstanding fee as soon as possible.`;
     }
 
     updateClock();
